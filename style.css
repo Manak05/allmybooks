@@ -1,0 +1,109 @@
+body{
+    margin: 0;
+    padding: 0;
+}
+#main{
+    width: 100vw;
+    height: 100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    animation-name:colorchange;
+    animation-duration:10s;
+    animation-iteration-count:infinite;
+}
+
+@keyframes colorchange {
+    0%   {background-color: rgb(83, 118, 148);}
+    50%  {background-color: rgb(222, 119, 176);}
+    100% {background-color: rgb(116, 190, 127);}
+}
+
+#white{
+    width:95vw;
+    height: 88vh;
+    overflow:hidden;
+    margin-top:10vh;
+    background-color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+
+
+#image-container{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center; 
+    width: 67vw;
+    height: 67vh;
+    overflow:hidden;
+}
+
+
+
+/* common slide styles */
+.image {
+  position: absolute;
+  inset: 0;
+
+  background-size: cover;
+  background-position: center;
+
+  transform-origin: left;
+  opacity: 0;
+
+  animation: slideShow 12s infinite;
+}
+
+/* individual slides */
+.img1 {
+  animation-delay: 0s;
+  background-image: url("building.jpg");
+}
+
+.img2 {
+  animation-delay: 4s;
+  background-image: url("pinktree.jpg");
+}
+
+.img3 {
+  animation-delay: 8s;
+  background-image: url("train.jpg");
+}
+
+/* animation logic */
+@keyframes slideShow {
+
+  /* ENTER from left */
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+
+  15% {
+    transform: scaleX(1);
+  }
+
+  /* STAY */
+  45% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  /* EXIT to right (fade + shrink) */
+  65% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  /* WHITE SCREEN GAP */
+  100% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
